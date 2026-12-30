@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#180d32">
+    <title>Niharikae ❤️ | A New Year, A New Garden</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --night: #180d32;
+            --purple: #38204f;
+            --pink: #f5a8c5;
+            --gold: #f6d69a;
+            --cream: #fff5e7;
+            --serif: 'Playfair Display', serif;
+            --script: 'Dancing Script', cursive;
+            --body: 'Cormorant Garamond', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            background: var(--night);
+            color: white;
+            font-family: var(--body);
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+            border: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        #universe {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse at 50% 100%, #873e70 0%, transparent 50%),
+                linear-gradient(180deg, #170c31 0%, #38204f 45%, #a65d80 100%);
+        }
+
+        #skyCanvas,
+        #gardenCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        #gardenCanvas {
+            z-index: 2;
+            opacity: 0;
+            transition: opacity 2s ease;
+        }
+
+        #skyCanvas {
+            z-index: 1;
+        }
+
+        .screen {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 1.5s ease, transform 1.5s ease;
+        }
+
+        .hidden {
+            opacity: 0 !important;
+            pointer-events: none !important;
+            visibility: hidden;
+        }
+
+        #landing {
+            text-align: center;
+            padding: 25px;
+        }
+
+        .eyebrow {
+            font-family: var(--body);
+            letter-spacing: 7px;
+            text-transform: uppercase;
+            color: #f5c7d9;
+            font-size: 12px;
+            margin-bottom: 25px;
+            animation: fadeUp 2s both;
+        }
+
+        .landing-title {
+            font-family: var(--serif);
+            font-size: clamp(38px, 8vw, 78px);
+            font-weight: 400;
+            letter-spacing: 5px;
+            line-height: 1.2;
+            color: #fff0f6;
+            text-shadow: 0 0 35px rgba(255, 185, 216, .35);
+            animation: fadeUp 2s .2s both;
+        }
+
+        .landing-name {
+            font-family: var(--script);
+            font-size: clamp(34px, 7vw, 57px);
+            color: #f8c2d8;
+            margin-top: 15px;
+            animation: fadeUp 2s .5s both;
+        }
+
+        .landing-decoration {
+            font-size: 22px;
+            color: #f6d69a;
+            letter-spacing: 15px;
+            margin: 25px 0;
+            animation: fadeUp 2s .7s both;
+        }
+
+        .glow-button {
+            padding: 15px 30px;
+            border: 1px solid rgba(255, 220, 229, .6);
+            border-radius: 50px;
+            background: linear-gradient(135deg, rgba(255, 190, 212, .23), rgba(248, 155, 181, .08));
+            color: #fff2f6;
+            font-family: var(--serif);
+            font-size: 15px;
+            letter-spacing: 1px;
+            box-shadow: 0 0 25px rgba(245, 168, 197, .2);
+            transition: .4s;
+            animation: fadeUp 2s .9s both;
+        }
+
+        .glow-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 40px rgba(255, 181, 210, .5);
+            background: rgba(255, 200, 220, .25);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Garden scene */
+
+        #gardenScene {
+            z-index: 4;
+            justify-content: flex-start;
+            padding: 0 18px 20px;
+            pointer-events: none;
+        }
+
+        .garden-heading {
+            font-family: var(--script);
+            font-size: clamp(25px, 5vw, 42px);
+            color: #ffe1ed;
+            text-shadow: 0 0 20px #e88db4;
+            margin-top: 6vh;
+            opacity: 0;
+            transition: opacity 2s;
+            text-align: center;
+        }
+
+        .garden-heading.show {
+            opacity: 1;
+        }
+
+        .memory-container {
+            position: relative;
+            width: min(350px, 88vw);
+            margin-top: 18px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 2.5s ease, transform 2.5s ease;
+            pointer-events: auto;
+            z-index: 5;
+        }
+
+        .memory-container.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .photo-frame {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 17px;
+            position: relative;
+            cursor: pointer;
+            filter: drop-shadow(0 0 17px rgba(255, 192, 218, .5));
+        }
+
+        .photo-frame::before {
+            content: "";
+            position: absolute;
+            inset: -7px;
+            border: 1px solid rgba(255, 220, 235, .9);
+            border-radius: 50%;
+            box-shadow: 0 0 22px rgba(255, 194, 222, .45);
+        }
+
+        .photo-frame {
+            width: 160px;
+            height: 190px;
+            margin: 0 auto 17px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 229, 239, .95);
+            box-shadow:
+                0 0 15px rgba(255, 192, 218, .7),
+                0 0 35px rgba(255, 170, 210, .35);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            object-position: center;
+            border-radius: inherit;
+        }
+
+        .photo-placeholder {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(145deg, #8d5379, #3d254d);
+            border: 4px solid #f8d7e4;
+            color: #ffe5ef;
+            font-family: var(--script);
+            font-size: 25px;
+        }
+
+        .photo-placeholder small {
+            font-family: var(--body);
+            font-size: 11px;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+
+        #photoInput {
+            display: none;
+        }
+
+        .photo-hint {
+            font-size: 11px;
+            color: rgba(255, 230, 240, .7);
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+
+        .love-message {
+            font-family: var(--serif);
+            font-size: clamp(13px, 3.3vw, 16px);
+            line-height: 1.8;
+            color: #fff0f5;
+            text-shadow: 0 1px 8px rgba(50, 10, 40, .5);
+            padding: 0 5px;
+        }
+
+        .love-message strong {
+            color: #ffbfd8;
+            font-weight: 500;
+        }
+
+        /* Secret button */
+
+        .secret-button {
+            position: absolute;
+            bottom: max(24px, env(safe-area-inset-bottom));
+            z-index: 7;
+            padding: 13px 24px;
+            border-radius: 40px;
+            color: #fff1f5;
+            background: rgba(80, 36, 76, .65);
+            border: 1px solid rgba(255, 213, 229, .55);
+            font-family: var(--serif);
+            font-size: 14px;
+            box-shadow: 0 0 24px rgba(255, 170, 210, .25);
+            pointer-events: auto;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity 1.5s, transform 1.5s, box-shadow .3s;
+        }
+
+        .secret-button.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .secret-button:hover {
+            box-shadow: 0 0 35px rgba(255, 170, 210, .55);
+        }
+
+        /* Music control */
+
+        .music-toggle {
+            position: fixed;
+            top: 17px;
+            right: 17px;
+            z-index: 15;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            color: #ffe7f0;
+            background: rgba(48, 24, 65, .65);
+            border: 1px solid rgba(255, 225, 240, .3);
+            font-size: 17px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Modals */
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            background: rgba(15, 7, 27, .75);
+            backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .5s, visibility .5s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .code-card {
+            width: min(370px, 100%);
+            padding: 35px 25px;
+            border: 1px solid rgba(255, 209, 228, .45);
+            border-radius: 22px;
+            background: linear-gradient(145deg, #48294f, #291638);
+            box-shadow: 0 0 60px rgba(236, 148, 190, .2);
+            text-align: center;
+            position: relative;
+        }
+
+        .modal-heart {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .code-card h2 {
+            font-family: var(--script);
+            font-size: 36px;
+            color: #ffd4e4;
+            font-weight: 500;
+        }
+
+        .code-card p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #e9c9da;
+            margin: 12px 0 20px;
+        }
+
+        .code-hint {
+            font-size: 14px !important;
+            color: #f5d5a3 !important;
+            font-style: italic;
+        }
+
+        .code-input {
+            width: 190px;
+            height: 53px;
+            border: 1px solid #e6a8c1;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, .08);
+            outline: none;
+            color: white;
+            font-family: var(--serif);
+            font-size: 25px;
+            letter-spacing: 13px;
+            text-align: center;
+            padding-left: 13px;
+        }
+
+        .code-input:focus {
+            box-shadow: 0 0 18px rgba(255, 190, 220, .3);
+        }
+
+        .unlock-button {
+            display: block;
+            width: 190px;
+            margin: 20px auto 0;
+            padding: 12px;
+            border-radius: 30px;
+            color: #44213f;
+            background: linear-gradient(135deg, #ffe0e9, #eaa7c0);
+            font-family: var(--serif);
+            font-size: 14px;
+        }
+
+        .error-message {
+            min-height: 23px;
+            margin-top: 12px;
+            color: #ffb8ca;
+            font-family: var(--script);
+            font-size: 21px;
+        }
+
+        .shake {
+            animation: shake .4s;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            20%,
+            60% {
+                transform: translateX(-8px);
+            }
+
+            40%,
+            80% {
+                transform: translateX(8px);
+            }
+        }
+
+        /* Love letter */
+
+        #letterOverlay {
+            z-index: 25;
+            align-items: center;
+            overflow-y: auto;
+            padding: 18px;
+        }
+
+        .letter {
+            width: min(510px, 100%);
+            max-height: min(85vh, 750px);
+            overflow-y: auto;
+            position: relative;
+            padding: 38px clamp(22px, 6vw, 45px) 32px;
+            border-radius: 5px;
+            background:
+                radial-gradient(ellipse at top right, rgba(233, 197, 151, .24), transparent 40%),
+                linear-gradient(145deg, #fff8e9, #f4e6cf);
+            color: #59413c;
+            box-shadow: 0 20px 70px rgba(0, 0, 0, .45);
+            animation: letterOpen .8s ease both;
+            scrollbar-width: thin;
+            scrollbar-color: #c69b82 transparent;
+        }
+
+        @keyframes letterOpen {
+            from {
+                opacity: 0;
+                transform: translateY(35px) scale(.94);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .letter::before {
+            content: "";
+            position: absolute;
+            inset: 9px;
+            border: 1px solid rgba(171, 130, 96, .3);
+            pointer-events: none;
+        }
+
+        .letter-top {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .letter-top .ornament {
+            color: #b47a68;
+            font-size: 24px;
+        }
+
+        .letter-top h2 {
+            font-family: var(--script);
+            font-size: clamp(33px, 8vw, 43px);
+            font-weight: 600;
+            color: #9d5c68;
+            margin-top: 6px;
+        }
+
+        .letter-content {
+            font-family: var(--script);
+            font-size: clamp(19px, 4.5vw, 23px);
+            line-height: 1.75;
+            color: #624a45;
+            position: relative;
+            z-index: 1;
+        }
+
+        .letter-content p {
+            margin-bottom: 14px;
+        }
+
+        .letter-content .greeting {
+            font-size: 25px;
+            color: #a15c6d;
+        }
+
+        .letter-content .signature {
+            font-size: 29px;
+            color: #a45d72;
+            text-align: right;
+            margin-top: 20px;
+        }
+
+        .wax-seal {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #e5a2a8, #9e3c52 75%);
+            color: #ffe6df;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            margin: 20px auto;
+            box-shadow: 2px 4px 8px rgba(95, 43, 50, .25);
+        }
+
+        .letter-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .letter-actions button {
+            padding: 11px 17px;
+            border-radius: 30px;
+            background: #a15d72;
+            color: white;
+            font-family: var(--serif);
+            font-size: 12px;
+            transition: .3s;
+        }
+
+        .letter-actions button:hover {
+            background: #78415b;
+            transform: translateY(-2px);
+        }
+
+        @media(max-height: 700px) {
+            .garden-heading {
+                margin-top: 3vh;
+            }
+
+            .memory-container {
+                margin-top: 10px;
+            }
+
+            .photo-frame {
+                width: 125px;
+                height: 125px;
+            }
+
+            .love-message {
+                font-size: 13px;
+                line-height: 1.55;
+            }
+        }
+
+        @media(max-width: 380px) {
+            .photo-frame {
+                width: 135px;
+                height: 135px;
+            }
+
+            .love-message {
+                font-size: 13px;
+            }
+
+            .garden-heading {
+                margin-top: 5vh;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+<audio id="backgroundMusic" loop preload="auto">
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<body>
+
+    <div id="universe">
+        <canvas id="skyCanvas"></canvas>
+        <canvas id="gardenCanvas"></canvas>
+
+        <!-- LANDING SCREEN -->
+        <section class="screen" id="landing">
+            <div class="eyebrow">A little something, made with love</div>
+            <h1 class="landing-title">HAPPY<br>NEW YEAR</h1>
+            <div class="landing-name">For Niharikae</div>
+            <div class="landing-decoration">✧ · ♡ · ✧</div>
+            <button class="glow-button" id="beginButton" event=" backgroundMusic.play().then(() => {
+    musicPlaying = true;
+    musicToggle.textContent = '♫';
+}).catch(() => {
+    musicPlaying = false;
+});">
+
+                Begin the journey 🌹
+            </button>
+        </section>
+
+        <!-- GARDEN SCREEN -->
+        <section class="screen hidden" id="gardenScene">
+            <h2 class="garden-heading" id="gardenHeading">
+                A garden, just for you...
+            </h2>
+
+            <div class="memory-container" id="memoryContainer">
+                <div class="photo-frame">
+                    <img id="herPhoto" src="herPhoto.jpeg" alt="Niharikae">
+                </div>
+
+                <input type="file" id="photoInput" accept="image/*">
+
+                <p class="love-message" style="margin-top:14px">
+                    My favourite part of 2027 is you.
+                    A new year, a million dreams, and just one wish —
+                    to have you by my side through it all.
+                    <strong>❤️</strong>
+                    <br>
+
+                </p>
+            </div>
+
+            <button class="secret-button" id="secretButton">
+                A little secret 💌
+            </button>
+        </section>
+
+        <button class="music-toggle" id="musicToggle" aria-label="Toggle music">
+            ♫
+        </button>
+    </div>
+
+    <!-- SECRET CODE MODAL -->
+    <div class="modal-overlay" id="codeOverlay">
+        <div class="code-card" id="codeCard">
+            <div class="modal-heart">💌</div>
+            <h2>A little secret...</h2>
+            <p>Some things are meant just for you.</p>
+            <p class="code-hint">
+                "The year I want to spend making beautiful memories with you ❤️"
+            </p>
+
+            <input class="code-input" id="codeInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4"
+                autocomplete="off" placeholder="••••" aria-label="Four digit secret code">
+
+            <button class="unlock-button" id="unlockButton">
+                Unlock my letter ♡
+            </button>
+
+            <div class="error-message" id="errorMessage"></div>
+        </div>
+    </div>
+
+    <!-- LOVE LETTER -->
+    <div class="modal-overlay" id="letterOverlay">
+        <article class="letter">
+            <div class="letter-top">
+                <div class="ornament">✧ · ♡ · ✧</div>
+                <h2>A letter for you</h2>
+                <div class="ornament">────── ♡ ──────</div>
+            </div>
+
+            <div class="letter-content">
+                <p class="greeting">Dear Niharikae,</p>
+
+                <p><strong>Happy New Year 2027, Beautiful! ❤️</strong></p>
+
+                <p>
+                    I wanted to give you flowers, but one bouquet felt too
+                    small for everything you mean to me — so I grew you an
+                    entire garden instead. Every flower here bloomed thinking
+                    of you.
+                </p>
+
+                <p>
+                    Thank you for making my days softer, my smiles easier,
+                    and my heart fuller. Whatever 2027 brings, I just want
+                    to face it with you beside me.
+                </p>
+
+                <p>
+                    With all my love, forever and always.
+                </p>
+
+                <p class="signature">♡ Krishn</p>
+            </div>
+
+            <div class="wax-seal">♡</div>
+
+            <div class="letter-actions">
+                <button id="closeLetter">Close letter</button>
+                <button id="replayButton">Replay the garden 🌷</button>
+            </div>
+        </article>
+    </div>
+
+    <script>
+        /* ================================================
+           INITIAL SETUP
+        ================================================ */
+
+        const skyCanvas = document.getElementById('skyCanvas');
+        const gardenCanvas = document.getElementById('gardenCanvas');
+        const skyCtx = skyCanvas.getContext('2d');
+        const gardenCtx = gardenCanvas.getContext('2d');
+
+        let W, H, DPR;
+        let started = false;
+        let gardenActive = false;
+        let animationFrame;
+        let startTime = 0;
+
+        let mouseX = 0;
+        let mouseY = 0;
+        let targetX = 0;
+        let targetY = 0;
+
+        let stars = [];
+        let skyParticles = [];
+        let flowers = [];
+        let butterflies = [];
+        let petals = [];
+        let fireflies = [];
+        let confetti = [];
+
+        const random = (min, max) => Math.random() * (max - min) + min;
+
+        function resize() {
+            W = window.innerWidth;
+            H = window.innerHeight;
+            DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+            [skyCanvas, gardenCanvas].forEach(canvas => {
+                canvas.width = W * DPR;
+                canvas.height = H * DPR;
+                canvas.style.width = W + 'px';
+                canvas.style.height = H + 'px';
+            });
+
+            skyCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
+            gardenCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+            createSky();
+            if (gardenActive) createGarden();
+        }
+
+        window.addEventListener('resize', resize);
+
+        window.addEventListener('pointermove', e => {
+            targetX = (e.clientX / W - .5) * 2;
+            targetY = (e.clientY / H - .5) * 2;
+        }, { passive: true });
+
+        window.addEventListener('deviceorientation', e => {
+            if (e.gamma !== null) {
+                targetX = Math.max(-1, Math.min(1, e.gamma / 35));
+                targetY = Math.max(-1, Math.min(1, e.beta / 60));
+            }
+        }, { passive: true });
+
+        /* ================================================
+           SKY AND STARS
+        ================================================ */
+
+        function createSky() {
+            stars = [];
+            skyParticles = [];
+
+            const count = Math.floor(W * H / 4500);
+
+            for (let i = 0; i < count; i++) {
+                stars.push({
+                    x: random(0, W),
+                    y: random(0, H * .8),
+                    size: random(.5, 1.8),
+                    phase: random(0, Math.PI * 2),
+                    speed: random(.005, .025)
+                });
+            }
+
+            for (let i = 0; i < 45; i++) {
+                skyParticles.push({
+                    x: random(0, W),
+                    y: random(0, H),
+                    size: random(1, 3),
+                    speed: random(.15, .55),
+                    phase: random(0, 6.28)
+                });
+            }
+        }
+
+        function drawSky(time) {
+            skyCtx.clearRect(0, 0, W, H);
+
+            stars.forEach(s => {
+                const alpha = .35 + Math.sin(time * s.speed + s.phase) * .4;
+                skyCtx.fillStyle = `rgba(255,235,248,${alpha})`;
+                skyCtx.beginPath();
+                skyCtx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+                skyCtx.fill();
+            });
+
+            skyParticles.forEach(p => {
+                p.y -= p.speed;
+                p.x += Math.sin(time * .001 + p.phase) * .3;
+
+                if (p.y < -5) {
+                    p.y = H + 5;
+                    p.x = random(0, W);
+                }
+
+                skyCtx.beginPath();
+                skyCtx.fillStyle = 'rgba(255,202,225,.45)';
+                skyCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                skyCtx.fill();
+            });
+
+            // A subtle glowing moon
+            const moonX = W * .82;
+            const moonY = H * .17;
+
+            const glow = skyCtx.createRadialGradient(
+                moonX, moonY, 2, moonX, moonY, 65
+            );
+
+            glow.addColorStop(0, 'rgba(255,225,218,.18)');
+            glow.addColorStop(1, 'rgba(255,225,218,0)');
+
+            skyCtx.fillStyle = glow;
+            skyCtx.beginPath();
+            skyCtx.arc(moonX, moonY, 65, 0, Math.PI * 2);
+            skyCtx.fill();
+
+            skyCtx.beginPath();
+            skyCtx.arc(moonX, moonY, 20, 0, Math.PI * 2);
+            skyCtx.fillStyle = '#fce4d6';
+            skyCtx.shadowBlur = 20;
+            skyCtx.shadowColor = '#ffd4c5';
+            skyCtx.fill();
+            skyCtx.shadowBlur = 0;
+        }
+
+        /* ================================================
+           FLOWER GARDEN
+        ================================================ */
+
+        const flowerColors = [
+            '#ef91b5',
+            '#ffb2a3',
+            '#fff0dc',
+            '#d96783',
+            '#f2a95e',
+            '#c98ab8',
+            '#ffe0ad',
+            '#ed7999'
+        ];
+
+        function createGarden() {
+            flowers = [];
+            butterflies = [];
+            petals = [];
+            fireflies = [];
+
+            const count = Math.min(240, Math.max(100, Math.floor(W * .28)));
+
+            for (let i = 0; i < count; i++) {
+                const depth = random(.45, 1.2);
+
+                flowers.push({
+                    x: random(-20, W + 20),
+                    baseY: H * random(.86, 1.05),
+                    height: random(H * .12, H * .39) * depth,
+                    width: random(5, 11) * depth,
+                    color: flowerColors[Math.floor(random(0, flowerColors.length))],
+                    phase: random(0, 6.28),
+                    sway: random(3, 13),
+                    bloomDelay: random(0, 2800),
+                    bloomDuration: random(700, 1500),
+                    petals: Math.floor(random(5, 10)),
+                    depth,
+                    type: Math.random() > .85 ? 'wild' : 'flower'
+                });
+            }
+
+            for (let i = 0; i < 12; i++) {
+                butterflies.push({
+                    x: random(0, W),
+                    y: random(H * .3, H * .85),
+                    phase: random(0, 6.28),
+                    speed: random(.7, 1.7),
+                    size: random(5, 9),
+                    color: flowerColors[Math.floor(random(0, flowerColors.length))]
+                });
+            }
+
+            for (let i = 0; i < 32; i++) {
+                fireflies.push({
+                    x: random(0, W),
+                    y: random(H * .45, H),
+                    phase: random(0, 6.28),
+                    speed: random(.3, 1)
+                });
+            }
+
+            for (let i = 0; i < 30; i++) {
+                petals.push({
+                    x: random(0, W),
+                    y: random(0, H),
+                    size: random(3, 6),
+                    speed: random(.4, 1.2),
+                    phase: random(0, 6.28)
+                });
+            }
+        }
+
+        function drawStem(ctx, flower, progress, time) {
+            const sway = Math.sin(time * .001 + flower.phase) *
+                flower.sway * progress;
+
+            const x = flower.x + mouseX * 7 * flower.depth;
+            const base = flower.baseY;
+            const top = base - flower.height * progress;
+
+            ctx.save();
+            ctx.strokeStyle = '#416a50';
+            ctx.lineWidth = 1.5 * flower.depth;
+            ctx.lineCap = 'round';
+
+            ctx.beginPath();
+            ctx.moveTo(x, base);
+            ctx.quadraticCurveTo(
+                x + sway * .5,
+                base - flower.height * .5 * progress,
+                x + sway,
+                top
+            );
+            ctx.stroke();
+
+            // Leaves
+            if (progress > .55) {
+                ctx.fillStyle = '#638b65';
+                for (let side of [-1, 1]) {
+                    ctx.beginPath();
+                    ctx.ellipse(
+                        x + sway * .5 + side * 7 * flower.depth,
+                        base - flower.height * .45 * progress,
+                        8 * flower.depth,
+                        3.5 * flower.depth,
+                        side * .5,
+                        0, Math.PI * 2
+                    );
+                    ctx.fill();
+                }
+            }
+
+            if (progress > .8) {
+                drawFlowerHead(ctx, x + sway, top, flower, progress);
+            }
+
+            ctx.restore();
+        }
+
+        function drawFlowerHead(ctx, x, y, flower, progress) {
+            const bloom = Math.min(1, (progress - .65) / .35);
+            const radius = flower.width * bloom;
+
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(Math.sin(flower.phase) * .15);
+
+            for (let i = 0; i < flower.petals; i++) {
+                const angle = (i / flower.petals) * Math.PI * 2;
+
+                ctx.save();
+                ctx.rotate(angle);
+
+                ctx.fillStyle = flower.color;
+                ctx.beginPath();
+
+                ctx.ellipse(
+                    0,
+                    -radius * .72,
+                    radius * .53,
+                    radius * .88,
+                    0,
+                    0,
+                    Math.PI * 2
+                );
+                ctx.fill();
+                ctx.restore();
+            }
+
+            ctx.beginPath();
+            ctx.arc(0, 0, radius * .3, 0, Math.PI * 2);
+            ctx.fillStyle = '#e9b75d';
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(-radius * .1, -radius * .1, radius * .1, 0, Math.PI * 2);
+            ctx.fillStyle = '#fff2c8';
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        function drawButterfly(ctx, b, time) {
+            const flap = Math.sin(time * .014 * b.speed + b.phase);
+            const driftX = Math.sin(time * .0008 + b.phase) * 25;
+            const driftY = Math.cos(time * .001 + b.phase) * 18;
+
+            const x = b.x + driftX;
+            const y = b.y + driftY;
+
+            ctx.save();
+            ctx.translate(x, y);
+
+            ctx.fillStyle = b.color;
+            ctx.globalAlpha = .85;
+
+            for (let side of [-1, 1]) {
+                ctx.beginPath();
+                ctx.ellipse(
+                    side * 4,
+                    0,
+                    b.size * Math.abs(flap),
+                    b.size * .65,
+                    side * .5,
+                    0,
+                    Math.PI * 2
+                );
+                ctx.fill();
+            }
+
+            ctx.fillStyle = '#49304c';
+            ctx.fillRect(-.7, -4, 1.4, 8);
+
+            ctx.restore();
+        }
+
+        function drawFireflies(ctx, time) {
+            fireflies.forEach(f => {
+                const alpha = .25 + Math.abs(Math.sin(time * .002 + f.phase)) * .7;
+                const x = f.x + Math.sin(time * .0005 + f.phase) * 12;
+                const y = f.y + Math.cos(time * .0007 + f.phase) * 10;
+
+                ctx.beginPath();
+                ctx.fillStyle = `rgba(255,230,158,${alpha})`;
+                ctx.shadowBlur = 12;
+                ctx.shadowColor = '#ffdc9a';
+                ctx.arc(x, y, 2, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            });
+        }
+
+        function drawPetals(ctx, time) {
+            petals.forEach(p => {
+                p.y -= p.speed;
+                p.x += Math.sin(time * .001 + p.phase) * .7;
+
+                if (p.y < -10) {
+                    p.y = H + 10;
+                    p.x = random(0, W);
+                }
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(time * .001 + p.phase);
+                ctx.fillStyle = 'rgba(255,190,215,.7)';
+                ctx.beginPath();
+                ctx.ellipse(0, 0, p.size, p.size * .55, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            });
+        }
+
+        function drawGround(ctx) {
+            const ground = ctx.createLinearGradient(0, H * .7, 0, H);
+            ground.addColorStop(0, 'rgba(32,27,52,0)');
+            ground.addColorStop(1, 'rgba(18,24,34,.75)');
+
+            ctx.fillStyle = ground;
+            ctx.fillRect(0, H * .7, W, H * .3);
+        }
+
+        /* ================================================
+           ANIMATION LOOP
+        ================================================ */
+
+        function animate(time) {
+            animationFrame = requestAnimationFrame(animate);
+
+            mouseX += (targetX - mouseX) * .035;
+            mouseY += (targetY - mouseY) * .035;
+
+            drawSky(time);
+
+            if (!gardenActive) return;
+
+            gardenCtx.clearRect(0, 0, W, H);
+
+            drawGround(gardenCtx);
+
+            const elapsed = time - startTime;
+
+            flowers.forEach(f => {
+                const localTime = elapsed - f.bloomDelay;
+
+                if (localTime < 0) return;
+
+                const progress = Math.min(1, localTime / f.bloomDuration);
+                const eased = 1 - Math.pow(1 - progress, 3);
+
+                drawStem(gardenCtx, f, eased, time);
+            });
+
+            drawFireflies(gardenCtx, time);
+            drawPetals(gardenCtx, time);
+
+            butterflies.forEach(b => drawButterfly(gardenCtx, b, time));
+
+            // Confetti petals after unlocking
+            confetti.forEach((c, i) => {
+                c.x += c.vx;
+                c.y += c.vy;
+                c.vy += .025;
+                c.rotation += c.spin;
+                c.life--;
+
+                gardenCtx.save();
+                gardenCtx.translate(c.x, c.y);
+                gardenCtx.rotate(c.rotation);
+                gardenCtx.globalAlpha = Math.max(0, c.life / 140);
+                gardenCtx.fillStyle = c.color;
+                gardenCtx.beginPath();
+                gardenCtx.ellipse(0, 0, 5, 9, 0, 0, Math.PI * 2);
+                gardenCtx.fill();
+                gardenCtx.restore();
+            });
+
+            confetti = confetti.filter(c => c.life > 0);
+        }
+
+        resize();
+        requestAnimationFrame(animate);
+
+        /* ================================================
+           SCREEN TRANSITIONS
+        ================================================ */
+
+        const landing = document.getElementById('landing');
+        const gardenScene = document.getElementById('gardenScene');
+        const gardenHeading = document.getElementById('gardenHeading');
+        const memoryContainer = document.getElementById('memoryContainer');
+        const secretButton = document.getElementById('secretButton');
+
+        function startGarden() {
+            started = true;
+            gardenActive = true;
+            startTime = performance.now();
+
+            createGarden();
+
+            landing.classList.add('hidden');
+            gardenScene.classList.remove('hidden');
+
+            gardenCanvas.style.opacity = '1';
+
+            setTimeout(() => {
+                gardenHeading.classList.add('show');
+            }, 2200);
+
+            setTimeout(() => {
+                memoryContainer.classList.add('show');
+            }, 4200);
+
+            setTimeout(() => {
+                secretButton.classList.add('show');
+            }, 6500);
+        }
+
+        document.getElementById('beginButton').addEventListener('click', () => {
+            startGarden();
+        });
+
+        /* ================================================
+           SECRET CODE
+        ================================================ */
+
+        const codeOverlay = document.getElementById('codeOverlay');
+        const codeInput = document.getElementById('codeInput');
+        const codeCard = document.getElementById('codeCard');
+        const errorMessage = document.getElementById('errorMessage');
+
+        secretButton.addEventListener('click', () => {
+            codeOverlay.classList.add('active');
+
+            setTimeout(() => codeInput.focus(), 400);
+        });
+
+        function checkCode() {
+            const value = codeInput.value;
+
+            if (value === '2027') {
+                errorMessage.textContent = '';
+                codeOverlay.classList.remove('active');
+
+                createConfetti();
+
+                setTimeout(() => {
+                    document.getElementById('letterOverlay').classList.add('active');
+                }, 550);
+
+            } else {
+                errorMessage.textContent = 'Almost! Try again, sweetheart ♡';
+
+                codeCard.classList.remove('shake');
+                void codeCard.offsetWidth;
+                codeCard.classList.add('shake');
+
+                codeInput.value = '';
+                codeInput.focus();
+            }
+        }
+
+        document.getElementById('unlockButton').addEventListener('click', checkCode);
+
+        codeInput.addEventListener('input', () => {
+            codeInput.value = codeInput.value.replace(/\D/g, '').slice(0, 4);
+
+            if (codeInput.value.length === 4) {
+                checkCode();
+            }
+        });
+
+        codeInput.addEventListener('keydown', e => {
+            if (e.key === 'Enter') checkCode();
+        });
+
+        codeOverlay.addEventListener('click', e => {
+            if (e.target === codeOverlay) {
+                codeOverlay.classList.remove('active');
+                codeInput.value = '';
+                errorMessage.textContent = '';
+            }
+        });
+
+        /* ================================================
+           PETAL CONFETTI
+        ================================================ */
+
+        function createConfetti() {
+            confetti = [];
+
+            for (let i = 0; i < 130; i++) {
+                confetti.push({
+                    x: W / 2 + random(-60, 60),
+                    y: H * .55 + random(-30, 30),
+                    vx: random(-5, 5),
+                    vy: random(-7, -2),
+                    rotation: random(0, 6.28),
+                    spin: random(-.15, .15),
+                    life: random(90, 140),
+                    color: flowerColors[Math.floor(random(0, flowerColors.length))]
+                });
+            }
+        }
+
+        /* ================================================
+           LETTER BUTTONS
+        ================================================ */
+
+        const letterOverlay = document.getElementById('letterOverlay');
+
+        document.getElementById('closeLetter').addEventListener('click', () => {
+            letterOverlay.classList.remove('active');
+        });
+
+        document.getElementById('replayButton').addEventListener('click', () => {
+            letterOverlay.classList.remove('active');
+            codeOverlay.classList.remove('active');
+
+            landing.classList.remove('hidden');
+            gardenScene.classList.add('hidden');
+
+            gardenHeading.classList.remove('show');
+            memoryContainer.classList.remove('show');
+            secretButton.classList.remove('show');
+
+            gardenCanvas.style.opacity = '0';
+            gardenActive = false;
+
+            confetti = [];
+            codeInput.value = '';
+
+            // Let the landing screen fade in before restarting.
+            started = false;
+        });
+
+        /* ================================================
+           OPTIONAL AMBIENT MUSIC
+           Generated with Web Audio API. Starts muted.
+        ================================================ */
+
+        /* ================================================
+           BACKGROUND MUSIC
+        ================================================ */
+
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        const musicToggle = document.getElementById('musicToggle');
+
+        let musicPlaying = false;
+
+        backgroundMusic.volume = 0.35;
+
+        musicToggle.addEventListener('click', async () => {
+            try {
+                if (musicPlaying) {
+                    backgroundMusic.pause();
+                    musicPlaying = false;
+                    musicToggle.textContent = '♪';
+                } else {
+                    await backgroundMusic.play();
+                    musicPlaying = true;
+                    musicToggle.textContent = '♫';
+                }
+            } catch (error) {
+                console.error('Music playback failed:', error);
+                musicToggle.textContent = '♪';
+            }
+        });
+        /* ================================================
+           END
+        ================================================ */
+    </script>
+
+</body>
+
+</html>
